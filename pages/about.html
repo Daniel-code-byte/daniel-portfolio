@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Daniel Lepati</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Syne+Mono&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    .page-hero { padding: 180px 0 100px; position: relative; overflow: hidden; }
+    .page-hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .about-full-grid {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 80px; align-items: start;
+      padding: 80px 0 140px;
+    }
+    .about-sidebar { position: sticky; top: 120px; }
+    .profile-img {
+      width: 100%; aspect-ratio: 3/4;
+      border-radius: 12px; overflow: hidden;
+      background: var(--surface); margin-bottom: 28px;
+    }
+    .profile-img img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: top;
+      filter: grayscale(15%);
+      transition: filter 0.4s;
+    }
+    .profile-img:hover img { filter: grayscale(0%); }
+    .profile-name {
+      font-family: var(--font-display); font-size: 1.4rem;
+      font-weight: 800; color: var(--text); letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+    .profile-title {
+      font-family: var(--font-mono); font-size: 0.78rem;
+      color: var(--accent); letter-spacing: 0.06em; margin-bottom: 20px;
+    }
+    .profile-meta {
+      display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px;
+    }
+    .profile-meta-item {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.82rem; color: var(--text-dim); font-family: var(--font-mono);
+    }
+    .profile-meta-item span:first-child { color: var(--text-dimmer); font-size: 0.9rem; }
+    .about-main-content { padding-top: 8px; }
+    .about-section { margin-bottom: 80px; }
+    .about-section:last-child { margin-bottom: 0; }
+    .about-section h2 {
+      font-family: var(--font-display); font-size: 1.6rem;
+      font-weight: 800; color: var(--text); letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+    .about-section h2 span {
+      background: var(--grad1); -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .about-section p {
+      color: var(--text-dim); font-size: 1rem;
+      line-height: 1.85; margin-bottom: 18px;
+    }
+    .certs-big-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 12px; margin-top: 8px;
+    }
+    .cert-big {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 20px 22px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .cert-big:hover { border-color: rgba(108,99,255,0.3); background: var(--surface2); }
+    .cert-big-icon { font-size: 1.4rem; margin-bottom: 8px; }
+    .cert-big-name {
+      font-family: var(--font-display); font-size: 0.9rem;
+      font-weight: 700; color: var(--text); margin-bottom: 4px;
+    }
+    .cert-big-issuer {
+      font-family: var(--font-mono); font-size: 0.7rem;
+      color: var(--text-dimmer); letter-spacing: 0.04em;
+    }
+    .skills-bar-list { display: flex; flex-direction: column; gap: 14px; }
+    .skill-bar-item { }
+    .skill-bar-top {
+      display: flex; justify-content: space-between;
+      font-family: var(--font-mono); font-size: 0.75rem;
+      color: var(--text-dim); margin-bottom: 6px;
+      letter-spacing: 0.04em;
+    }
+    .skill-bar-track {
+      height: 3px; background: var(--surface2);
+      border-radius: 100px; overflow: hidden;
+    }
+    .skill-bar-fill {
+      height: 100%; border-radius: 100px;
+      background: var(--grad1); width: 0;
+      transition: width 1.2s var(--ease-out);
+    }
+    .skill-bar-fill.animated { width: var(--pct); }
+    .values-grid {
+      display: grid; grid-template-columns: 1fr 1fr 1fr;
+      gap: 12px; margin-top: 8px;
+    }
+    .value-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 10px; padding: 24px 20px; text-align: center;
+      transition: all 0.3s;
+    }
+    .value-card:hover { border-color: rgba(108,99,255,0.3); transform: translateY(-4px); }
+    .value-icon { font-size: 1.6rem; margin-bottom: 10px; }
+    .value-name {
+      font-family: var(--font-display); font-size: 0.85rem;
+      font-weight: 700; color: var(--text); margin-bottom: 6px;
+    }
+    .value-desc { font-size: 0.78rem; color: var(--text-dim); line-height: 1.6; }
+    @media(max-width:900px) {
+      .about-full-grid { grid-template-columns: 1fr; }
+      .about-sidebar { position: static; }
+      .certs-big-grid { grid-template-columns: 1fr; }
+      .values-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media(max-width:600px) {
+      .values-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="cursor-dot"></div>
+<div class="cursor-ring"></div>
+
+<div class="mobile-menu">
+  <a href="../index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="../index.html#skills">Skills</a>
+  <a href="projects.html">Projects</a>
+  <a href="contact.html">Contact</a>
+</div>
+
+<nav>
+  <a href="../index.html" class="nav-logo">DL <span></span></a>
+  <ul class="nav-links">
+    <li><a href="about.html" style="color:var(--text)">About</a></li>
+    <li><a href="../index.html#skills">Skills</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="../index.html#experience">Experience</a></li>
+    <li><a href="contact.html">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-cta">Hire Me</a>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<section class="page-hero">
+  <div class="page-hero-bg"></div>
+  <div class="container" style="position:relative;z-index:2;">
+    <div class="section-tag">The Person</div>
+    <h1 class="section-title" style="font-size:clamp(3rem,7vw,5.5rem);letter-spacing:-0.04em;margin-bottom:20px;">
+      About <span class="highlight">Daniel.</span>
+    </h1>
+    <p style="color:var(--text-dim);font-size:1.05rem;max-width:520px;line-height:1.8;">
+      Developer. Problem solver. Lifelong learner. Building from Kenya for the world.
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="about-full-grid">
+
+      <!-- SIDEBAR -->
+      <div class="about-sidebar reveal">
+        <div class="profile-img">
+          <img src="../images/daniel.jpg" alt="Daniel Lepati"
+            onerror="this.src='https://ui-avatars.com/api/?name=Daniel+Lepati&size=600&background=111116&color=6c63ff&bold=true&font-size=0.35'" />
+        </div>
+        <div class="profile-name">Daniel Lepati</div>
+        <div class="profile-title">Full-Stack Developer</div>
+        <div class="profile-meta">
+          <div class="profile-meta-item"><span>📍</span><span>Nairobi, Kenya</span></div>
+          <div class="profile-meta-item"><span>💼</span><span>Open to work</span></div>
+          <div class="profile-meta-item"><span>🌐</span><span>Remote-friendly</span></div>
+          <div class="profile-meta-item"><span>🎓</span><span>Computer Science</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a href="contact.html" class="btn-primary" style="justify-content:center;font-size:0.85rem;">
+            Hire Me
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+          <a href="#" class="btn-secondary" style="justify-content:center;font-size:0.8rem;">
+            Download CV ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- MAIN -->
+      <div class="about-main-content">
+
+        <div class="about-section reveal">
+          <div class="section-tag">Background</div>
+          <h2>Who I <span>Am.</span></h2>
+          <p>I'm Daniel Lepati, a passionate and driven full-stack developer based in Nairobi, Kenya. I've been writing code since my teens and haven't looked back. What started as curiosity about how websites worked became a deep obsession with building digital products that are fast, functional, and beautiful.</p>
+          <p>I specialize in the full spectrum of software development — from designing elegant user interfaces to architecting scalable backends and shipping cross-platform mobile apps. I believe great software is invisible: it just works, and it works for real people solving real problems.</p>
+          <p>Beyond the keyboard, I'm driven by the opportunity to use technology to uplift communities in Africa and beyond. I've worked with startups, agencies, and independent clients — and each project has made me a sharper, more thoughtful developer.</p>
+        </div>
+
+        <div class="about-section reveal">
+          <div class="section-tag">Certifications</div>
+          <h2>Credentials & <span>Certs.</span></h2>
+          <div class="certs-big-grid">
+            <div class="cert-big"><div class="cert-big-icon">🏅</div><div class="cert-big-name">Meta Frontend Developer</div><div class="cert-big-issuer">Meta / Coursera</div></div>
+            <div class="cert-big"><div class="cert-big-icon">🏅</div><div class="cert-big-name">Google UX Design</div><div class="cert-big-issuer">Google / Coursera</div></div>
+            <div class="cert-big"><div class="cert-big-icon">🏅</div><div class="cert-big-name">AWS Cloud Practitioner</div><div class="cert-big-issuer">Amazon Web Services</div></div>
+            <div class="cert-big"><div class="cert-big-icon">🏅</div><div class="cert-big-name">MongoDB Developer Path</div><div class="cert-big-issuer">MongoDB University</div></div>
+            <div class="cert-big"><div class="cert-big-icon">🏅</div><div class="cert-big-name">React Native Specialist</div><div class="cert-big-issuer">Udemy / Meta</div></div>
+            <div class="cert-big"><div class="cert-big-icon">🏅</div><div class="cert-big-name">Node.js Certified Dev</div><div class="cert-big-issuer">OpenJS Foundation</div></div>
+            <div class="cert-big"><div class="cert-big-icon">🏅</div><div class="cert-big-name">Python for Data Science</div><div class="cert-big-issuer">IBM / Coursera</div></div>
+            <div class="cert-big"><div class="cert-big-icon">🏅</div><div class="cert-big-name">Flutter & Dart Pro</div><div class="cert-big-issuer">Google / Udemy</div></div>
+          </div>
+        </div>
+
+        <div class="about-section reveal">
+          <div class="section-tag">Proficiency</div>
+          <h2>Skill <span>Levels.</span></h2>
+          <div class="skills-bar-list">
+            <div class="skill-bar-item">
+              <div class="skill-bar-top"><span>React / Next.js</span><span>95%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct:95%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top"><span>Node.js / Express</span><span>92%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct:92%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top"><span>Flutter / Dart</span><span>88%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct:88%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top"><span>TypeScript</span><span>90%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct:90%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top"><span>Python / FastAPI</span><span>82%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct:82%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top"><span>PostgreSQL / MongoDB</span><span>85%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct:85%"></div></div>
+            </div>
+            <div class="skill-bar-item">
+              <div class="skill-bar-top"><span>Docker / AWS</span><span>78%</span></div>
+              <div class="skill-bar-track"><div class="skill-bar-fill" style="--pct:78%"></div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-section reveal">
+          <div class="section-tag">Philosophy</div>
+          <h2>How I <span>Work.</span></h2>
+          <div class="values-grid">
+            <div class="value-card"><div class="value-icon">🎯</div><div class="value-name">User-First</div><div class="value-desc">Every decision starts with the person using the product.</div></div>
+            <div class="value-card"><div class="value-icon">⚡</div><div class="value-name">Ship Fast</div><div class="value-desc">Iterate quickly, learn fast, and improve continuously.</div></div>
+            <div class="value-card"><div class="value-icon">🧹</div><div class="value-name">Clean Code</div><div class="value-desc">Code that's readable today saves headaches tomorrow.</div></div>
+            <div class="value-card"><div class="value-icon">📐</div><div class="value-name">Systems Thinking</div><div class="value-desc">Design for scale from day one, not as an afterthought.</div></div>
+            <div class="value-card"><div class="value-icon">🤝</div><div class="value-name">Collaboration</div><div class="value-desc">The best products are built by teams that communicate well.</div></div>
+            <div class="value-card"><div class="value-icon">📚</div><div class="value-name">Never Stop Learning</div><div class="value-desc">Tech evolves daily — so does my knowledge.</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="../index.html" class="footer-logo">Daniel Lepati</a>
+  <p class="footer-copy">© 2025 Daniel Lepati. Built with precision.</p>
+  <div class="footer-socials">
+    <a href="https://github.com/Daniel-code-byte" target="_blank" class="footer-social">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.37-1.33-1.74-1.33-1.74-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg>
+    </a>
+    <a href="mailto:lepatidan5@mail.com" class="footer-social">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+    </a>
+  </div>
+</footer>
+
+<script src="../js/main.js"></script>
+<script>
+  // Animate skill bars on scroll
+  const bars = document.querySelectorAll('.skill-bar-fill');
+  const barObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('animated'); barObs.unobserve(e.target); }
+    });
+  }, { threshold: 0.3 });
+  bars.forEach(b => barObs.observe(b));
+</script>
+</body>
+</html>
