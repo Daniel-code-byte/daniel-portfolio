@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Contact — Daniel Lepati</title>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;margin-bottom:16px;}
+    .chip{font-family:var(--font-mono);font-size:0.69rem;color:var(--text-dim);border:1px solid var(--border);padding:6px 14px;border-radius:2px;cursor:pointer;transition:all .2s;letter-spacing:.04em;user-select:none;}
+    .chip.on,.chip:hover{background:var(--gold);color:#000;border-color:var(--gold);}
+  </style>
+</head>
+<body>
+<canvas id="matrix-canvas"></canvas>
+<div class="cur-dot"></div><div class="cur-ring"></div>
+<div class="mob-menu">
+  <a href="../index.html">Home</a><a href="../index.html#startups">Startups</a>
+  <a href="projects.html">Projects</a><a href="contact.html">Contact</a>
+</div>
+<nav>
+  <a href="../index.html" class="nav-logo">DL <span class="logo-dot"></span></a>
+  <ul class="nav-links">
+    <li><a href="../index.html#about">About</a></li>
+    <li><a href="../index.html#startups">Startups</a></li>
+    <li><a href="projects.html">Projects</a></li>
+    <li><a href="../index.html#skills">Skills</a></li>
+    <li><a href="contact.html" style="color:var(--text)">Contact</a></li>
+  </ul>
+  <a href="contact.html" class="nav-hire">Hire Me</a>
+  <button class="hamburger"><span></span><span></span><span></span></button>
+</nav>
+
+<section style="padding:160px 0 130px;position:relative;z-index:2;">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="tag">Let's Build</div>
+        <h1 style="font-family:var(--font-head);font-size:clamp(2.5rem,6vw,4.2rem);font-weight:900;letter-spacing:-.04em;color:var(--text);line-height:1.05;margin-bottom:18px;">
+          Start a<br><span style="font-family:'Instrument Serif',serif;font-style:italic;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">conversation.</span>
+        </h1>
+        <p style="color:var(--text-dim);font-size:.95rem;line-height:1.85;margin-bottom:44px;">
+          Startup idea, freelance project, technical co-founder role, or just want to say hi — I respond within 24 hours.
+        </p>
+
+        <a href="mailto:lepatidan5@mail.com" class="c-link">
+          <div class="c-link-icon">📧</div>
+          <div class="c-link-text"><div class="c-link-label">Email</div><div class="c-link-val">lepatidan5@mail.com</div></div>
+        </a>
+        <a href="https://github.com/Daniel-code-byte" target="_blank" class="c-link">
+          <div class="c-link-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.37-1.33-1.74-1.33-1.74-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></div>
+          <div class="c-link-text"><div class="c-link-label">GitHub</div><div class="c-link-val">Daniel-code-byte</div></div>
+        </a>
+        <a href="https://loiket.co.ke" target="_blank" class="c-link">
+          <div class="c-link-icon">🇰🇪</div>
+          <div class="c-link-text"><div class="c-link-label">Startup</div><div class="c-link-val">loiket.co.ke</div></div>
+        </a>
+        <a href="https://getkelhonic.com" target="_blank" class="c-link">
+          <div class="c-link-icon">🚀</div>
+          <div class="c-link-text"><div class="c-link-label">Startup</div><div class="c-link-val">getkelhonic.com</div></div>
+        </a>
+
+        <div style="display:flex;align-items:center;gap:12px;margin-top:28px;padding:18px 20px;background:rgba(200,134,10,.05);border:1px solid rgba(200,134,10,.2);border-radius:3px;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#4caf50;animation:blink 2s infinite;flex-shrink:0;"></span>
+          <span style="font-family:var(--font-mono);font-size:0.75rem;color:var(--gold);">Currently available · Nairobi, Kenya 🇰🇪</span>
+        </div>
+      </div>
+
+      <div class="reveal d2">
+        <div class="cf">
+          <h2 style="font-family:var(--font-head);font-size:1.3rem;font-weight:900;color:var(--text);letter-spacing:-.02em;margin-bottom:6px;">Send a Message</h2>
+          <p style="font-family:var(--font-mono);font-size:0.72rem;color:var(--text-dimmer);letter-spacing:.04em;margin-bottom:32px;">I'll reply within 24 hours.</p>
+          <form id="contactForm">
+            <div class="cf-row">
+              <div><label>First Name</label><input type="text" placeholder="Your first name" required/></div>
+              <div><label>Last Name</label><input type="text" placeholder="Your last name" required/></div>
+            </div>
+            <label>Email</label>
+            <input type="email" placeholder="your@email.com" required/>
+            <label>Type of Project</label>
+            <select required style="margin-bottom:16px;">
+              <option value="" disabled selected>Choose one...</option>
+              <option>Web Application</option>
+              <option>Mobile App</option>
+              <option>Full-Stack System</option>
+              <option>Startup / MVP</option>
+              <option>M-Pesa / Fintech</option>
+              <option>Technical Co-founder</option>
+              <option>Other</option>
+            </select>
+            <label>Budget</label>
+            <div class="chips">
+              <div class="chip" data-v="&lt;$500">&lt; $500</div>
+              <div class="chip" data-v="$500–2k">$500 – $2k</div>
+              <div class="chip" data-v="$2k–5k">$2k – $5k</div>
+              <div class="chip" data-v="$5k+">$5k+</div>
+              <div class="chip" data-v="discuss">Let's talk</div>
+            </div>
+            <input type="hidden" id="budgetVal"/>
+            <label>Message</label>
+            <textarea placeholder="Tell me about your idea, timeline, or goals..." required></textarea>
+            <button type="submit" class="cf-btn">Send Message →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <a href="../index.html" class="f-logo">Daniel Lepati</a>
+  <p class="f-copy">© 2025 Daniel Lepati · Built from Nairobi 🇰🇪</p>
+  <div class="f-links">
+    <a href="https://github.com/Daniel-code-byte" target="_blank" class="f-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.38.6.11.82-.26.82-.58v-2.03c-3.34.72-4.04-1.61-4.04-1.61-.54-1.37-1.33-1.74-1.33-1.74-1.09-.74.08-.72.08-.72 1.2.08 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49.99.11-.78.42-1.3.76-1.6-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.13-.3-.54-1.52.12-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.01 2.04.14 3 .4 2.28-1.55 3.3-1.23 3.3-1.23.66 1.66.24 2.88.12 3.18.77.84 1.24 1.91 1.24 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.57 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z"/></svg></a>
+    <a href="mailto:lepatidan5@mail.com" class="f-link"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg></a>
+  </div>
+</footer>
+<script src="../js/main.js"></script>
+<script>
+  document.querySelectorAll('.chip').forEach(c => {
+    c.addEventListener('click', () => {
+      document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
+      c.classList.add('on');
+      document.getElementById('budgetVal').value = c.dataset.v;
+    });
+  });
+</script>
+</body>
+</html>
